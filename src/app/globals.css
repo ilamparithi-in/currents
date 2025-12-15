@@ -20,7 +20,212 @@
 }
 
 body {
-  background: var(--background);
+  background: radial-gradient(circle at top, #0a1938 0%, #03050d 55%, #010208 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.floating-nav {
+  position: fixed;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 20;
+  padding: 0 1rem;
+}
+
+.floating-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  pointer-events: auto;
+  width: min(640px, calc(100vw - 2rem));
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.nav-scroll {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border-radius: 999px;
+  padding: 0.25rem 0.5rem;
+  min-width: 220px;
+}
+
+.nav-scroll ul {
+  width: max-content;
+}
+
+.nav-highlight {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 38px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(56, 240, 255, 0.28), rgba(162, 136, 255, 0.2));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 30px rgba(5, 6, 17, 0.55);
+  transform: translate(-999px, -50%);
+  width: 0;
+  transition: transform 0.35s ease, width 0.35s ease, opacity 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.nav-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+}
+
+::selection {
+  background: rgba(56, 240, 255, 0.4);
+  color: #05070f;
+}
+
+.circuit-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, rgba(56, 240, 255, 0.15), transparent 60%),
+    radial-gradient(circle at 80% 10%, rgba(162, 136, 255, 0.2), transparent 65%);
+  opacity: 0.8;
+  filter: saturate(130%);
+}
+
+.circuit-line {
+  position: absolute;
+  height: 140px;
+  border-radius: 999px;
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(56, 240, 255, 0) 0%, rgba(56, 240, 255, 0.8) 45%, rgba(56, 240, 255, 0) 100%);
+  box-shadow: 0 0 20px rgba(56, 240, 255, 0.35);
+  animation: circuit-glide 18s linear infinite;
+}
+
+.circuit-line::after {
+  content: "";
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(56, 240, 255, 0.6);
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 20px rgba(56, 240, 255, 0.5);
+}
+
+.circuit-node {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(56, 240, 255, 0.6);
+  box-shadow: 0 0 15px rgba(56, 240, 255, 0.6);
+  animation: circuit-pulse 6s ease-in-out infinite;
+}
+
+@keyframes circuit-glide {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(2deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(40px, -80px, 0) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+@keyframes circuit-pulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.logo-badge {
+  position: relative;
+  z-index: 25;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: radial-gradient(circle at 30% 30%, rgba(56, 240, 255, 0.9), rgba(4, 6, 17, 0.6));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 25px 40px rgba(5, 6, 17, 0.65), inset 0 0 20px rgba(56, 240, 255, 0.6);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.logo-image-slot {
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(56, 240, 255, 0.25));
+  border-radius: inherit;
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 767px) {
+  .logo-badge {
+    top: 18px;
+    left: 18px;
+    z-index: 30;
+    width: 54px;
+    height: 54px;
+    bottom: auto;
+    position: fixed;
+  }
+
+  .floating-nav {
+    bottom: 24px;
+    padding: 0 0.5rem;
+  }
+
+  .floating-nav-inner {
+    gap: 0.5rem;
+  }
 }
