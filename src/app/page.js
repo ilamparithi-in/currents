@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const navItems = [
   { label: "Home", href: "#home" },
@@ -15,31 +15,49 @@ const eventsCatalog = [
     title: "Enigma",
     date: "Saturday, 29th March 2025",
     image: "/images/events_24/Enigma.png",
+    description:
+      "Race through a cascade of circuit riddles, logic traps, and rapid prototyping sprints that test both your fundamentals and improvisation skills.",
+    registerLink: "https://currents.nitt.edu/register",
   },
   {
     title: "Dhruva",
     date: "Sunday, 30th March 2025",
     image: "/images/events_24/Dhruva.png",
+    description:
+      "A flagship hardware hunt where you reverse-engineer clues hidden inside everyday electronics to uncover the final payload.",
+    registerLink: "https://currents.nitt.edu/register",
   },
   {
     title: "Code Currents",
     date: "Wednesday, 26th March 2025",
     image: "/images/events_24/Codecurrents.png",
+    description:
+      "A code arena dedicated to firmware, control logic, and automation stacks—ship the cleanest stack under an unforgiving clock.",
+    registerLink: "https://currents.nitt.edu/register",
   },
   {
     title: "Colloquium",
     date: "Saturday, 29th March 2025",
     image: "/images/events_24/Colloquium.png",
+    description:
+      "Pitch research-backed ideas to a panel of faculty, alumni, and industry partners who are ready to fund the boldest experiments.",
+    registerLink: "https://currents.nitt.edu/register",
   },
   {
     title: "Capture Currents",
     date: "Wednesday, 26th March 2025",
     image: "/images/events_24/Capturecurrents.png",
+    description:
+      "Storytell the festival through a curated photo series that blends technical grit with the human energy of Currents.",
+    registerLink: "https://currents.nitt.edu/register",
   },
   {
     title: "Ohm Raider",
     date: "Friday, 28th March 2025",
     image: "/images/events_24/ohm.png",
+    description:
+      "A scavenger-meets-speedrun challenge across campus labs where every clue is hidden inside an electrical anomaly.",
+    registerLink: "https://currents.nitt.edu/register",
   },
 ];
 
@@ -48,36 +66,57 @@ const workshopCatalog = [
     title: "Synthetic Calligraphy with Deep Learning",
     date: "Saturday, 29th March 2025",
     image: "/images/workshops_24/ml.jpeg",
+    description:
+      "Deploy GAN pipelines that can learn handwriting styles and render custom glyphs right on your tablet.",
+    registerLink: "https://currents.nitt.edu/register",
   },
   {
     title: "Blockvest: Powering Investment Platform with Blockchain Technology",
     date: "Saturday, 29th March 2025",
     image: "/images/workshops_24/software.jpeg",
+    description:
+      "Dissect a production-grade blockchain stack and implement governance rules for a mock fintech rollout.",
+    registerLink: "https://currents.nitt.edu/register",
   },
   {
     title: "Mapping Spaces Digitally with ESP8266 and IOT",
     date: "Sunday, 30th March 2025",
     image: "/images/workshops_24/hardware.jpeg",
+    description:
+      "Learn to triangulate spaces with ESP8266 beacons, mesh networks, and a realtime dashboard built during the session.",
+    registerLink: "https://currents.nitt.edu/register",
   },
   {
     title: "Physical Design Implementation of SPI using Qflow Tool",
     date: "29th & 30th March 2025",
     image: "/images/workshops_24/mevan.jpeg",
+    description:
+      "A silicon-flow intensive where you tape out a compact SPI block using open-source Qflow tooling.",
+    registerLink: "https://currents.nitt.edu/register",
   },
   {
     title: "Understanding the Core of Development",
     date: "Sunday, 30th March 2025",
     image: "/images/workshops_24/linuxgit.jpeg",
+    description:
+      "Lean into version control, deployment hygiene, and collaborative coding rituals that keep large teams in sync.",
+    registerLink: "https://currents.nitt.edu/register",
   },
   {
     title: "PID Controllers using Simulink",
     date: "Saturday, 29th March 2025",
     image: "/images/workshops_24/pid.jpeg",
+    description:
+      "Tune closed-loop mechanical systems inside Simulink and push the models to physical rigs before the session ends.",
+    registerLink: "https://currents.nitt.edu/register",
   },
   {
     title: "Remarkskill: Artificial intelligence with ML and Data Science",
     date: "29th & 30th March 2025",
     image: "/images/workshops_24/remarkskill.jpeg",
+    description:
+      "Build an end-to-end inference workflow that spans data preprocessing, model orchestration, and lightweight deployment.",
+    registerLink: "https://currents.nitt.edu/register",
   },
 ];
 
@@ -463,6 +502,9 @@ const teamMembers = teamSections.flatMap((section) =>
 const sectionBaseClasses =
   "section-panel min-w-full snap-start px-6 pb-16 pt-28 sm:pt-24 md:px-16 md:py-16 lg:px-24 flex h-[100svh]";
 
+const CAROUSEL_DURATION = 7000;
+const CARD_TRANSITION_MS = 550;
+
 function CircuitField() {
   return (
     <div className="circuit-field" aria-hidden>
@@ -541,12 +583,172 @@ function LinkedInIcon(props) {
   );
 }
 
+function ArrowLeftIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden {...props}>
+      <path
+        d="M15 5 8 12l7 7"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowRightIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden {...props}>
+      <path
+        d="m9 5 7 7-7 7"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CarouselControls({ onPrev, onNext, className = "" }) {
+  return (
+    <div className={`carousel-controls ${className}`}>
+      <button type="button" onClick={onPrev} aria-label="Show previous program">
+        <ArrowLeftIcon className="h-5 w-5" />
+        <span className="sr-only">Previous</span>
+      </button>
+      <button type="button" onClick={onNext} aria-label="Show next program">
+        <ArrowRightIcon className="h-5 w-5" />
+        <span className="sr-only">Next</span>
+      </button>
+    </div>
+  );
+}
+
 export default function Home() {
   const mainRef = useRef(null);
   const navScrollRef = useRef(null);
   const highlightRef = useRef(null);
   const navItemRefs = useRef([]);
+  const programToggleContainerRef = useRef(null);
+  const programToggleHighlightRef = useRef(null);
+  const programToggleRefs = useRef([]);
+  const swipeStartX = useRef(null);
+  const carouselFrameRef = useRef(null);
+  const cycleStartRef = useRef(0);
+  const exitTimeoutRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [activeProgramTab, setActiveProgramTab] = useState("events");
+  const [activeEventIndex, setActiveEventIndex] = useState(0);
+  const [carouselProgress, setCarouselProgress] = useState(0);
+  const [cardDirection, setCardDirection] = useState(0);
+  const [exitingCard, setExitingCard] = useState(null);
+
+  const activeCatalog = activeProgramTab === "events" ? eventsCatalog : workshopCatalog;
+  const catalogLength = activeCatalog.length;
+  const activeCard = catalogLength ? activeCatalog[activeEventIndex % catalogLength] : null;
+  const accentLabelClass = activeProgramTab === "events" ? "text-cyan-300" : "text-amber-200";
+  const accentButtonClass =
+    activeProgramTab === "events"
+      ? "bg-cyan-300 text-black hover:bg-cyan-200"
+      : "bg-amber-200 text-black hover:bg-amber-100";
+  const descriptorLabel = activeProgramTab === "events" ? "Flagship Event" : "Workshop Experience";
+  const progressGradientClass =
+    activeProgramTab === "events"
+      ? "from-cyan-300 via-cyan-400 to-cyan-500"
+      : "from-amber-200 via-amber-300 to-amber-500";
+  const focusRingClass =
+    activeProgramTab === "events" ? "focus-visible:ring-cyan-300" : "focus-visible:ring-amber-300";
+  const displayProgress = catalogLength <= 1 ? 1 : Math.min(carouselProgress, 1);
+  const cardAnimationClass =
+    cardDirection === 0 ? "" : cardDirection > 0 ? "card-animate-next" : "card-animate-prev";
+  const exitAnimationClass =
+    exitingCard?.direction === "reverse-next"
+      ? "card-animate-next-reverse"
+      : exitingCard?.direction === "reverse-prev"
+        ? "card-animate-prev-reverse"
+        : "";
+
+  const getDirectionMeta = useCallback(
+    (currentIndex, nextIndex) => {
+      const lastIndex = catalogLength - 1;
+      if (nextIndex > currentIndex) {
+        if (currentIndex === lastIndex && nextIndex === 0) {
+          return { enter: "prev", exit: "reverse-next" };
+        }
+        return { enter: "next", exit: "reverse-prev" };
+      }
+      if (nextIndex < currentIndex) {
+        if (currentIndex === 0 && nextIndex === lastIndex) {
+          return { enter: "next", exit: "reverse-prev" };
+        }
+        return { enter: "prev", exit: "reverse-next" };
+      }
+      return { enter: "next", exit: "reverse-prev" };
+    },
+    [catalogLength]
+  );
+
+  const handleProgramTabChange = (key) => {
+    const nextLength = key === "events" ? eventsCatalog.length : workshopCatalog.length;
+    setActiveProgramTab(key);
+    setActiveEventIndex(0);
+    setCarouselProgress(nextLength <= 1 ? 1 : 0);
+    setCardDirection(1);
+    setExitingCard(null);
+  };
+
+  const stepBy = (direction) => {
+    if (catalogLength <= 1) return;
+    setActiveEventIndex((prev) => {
+      const next = (prev + direction + catalogLength) % catalogLength;
+      const meta = getDirectionMeta(prev, next);
+      setCardDirection(meta.enter === "next" ? 1 : -1);
+      setExitingCard({
+        key: `${activeProgramTab}-${activeCatalog[prev]?.title}-${prev}`,
+        data: activeCatalog[prev],
+        direction: meta.exit === "reverse-next" ? "reverse-next" : "reverse-prev",
+      });
+      if (exitTimeoutRef.current) {
+        clearTimeout(exitTimeoutRef.current);
+      }
+      exitTimeoutRef.current = window.setTimeout(() => {
+        setExitingCard(null);
+        exitTimeoutRef.current = null;
+      }, CARD_TRANSITION_MS);
+      return next;
+    });
+    setCarouselProgress(0);
+  };
+
+  const handlePointerDown = (event) => {
+    swipeStartX.current = event.clientX;
+  };
+
+  const handlePointerUp = (event) => {
+    if (swipeStartX.current === null) return;
+    const deltaX = event.clientX - swipeStartX.current;
+    if (Math.abs(deltaX) > 40) {
+      stepBy(deltaX < 0 ? 1 : -1);
+    }
+    swipeStartX.current = null;
+  };
+
+  const handlePointerLeave = () => {
+    swipeStartX.current = null;
+  };
+
+  const handleCardKeyDown = (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      stepBy(-1);
+    }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      stepBy(1);
+    }
+  };
 
   useEffect(() => {
     const main = mainRef.current;
@@ -604,6 +806,76 @@ export default function Home() {
       });
     }
   }, [activeIndex]);
+
+  useEffect(() => {
+    const updateToggleHighlight = () => {
+      const highlight = programToggleHighlightRef.current;
+      const container = programToggleContainerRef.current;
+      const currentIndex = activeProgramTab === "events" ? 0 : 1;
+      const target = programToggleRefs.current[currentIndex];
+      if (!highlight || !container || !target) return;
+      const offset = target.offsetLeft - container.scrollLeft;
+      highlight.style.width = `${target.offsetWidth}px`;
+      highlight.style.transform = `translateX(${offset}px)`;
+      highlight.style.opacity = "1";
+      highlight.style.background =
+        activeProgramTab === "events"
+          ? "linear-gradient(90deg, rgba(34,211,238,0.95), rgba(6,182,212,0.85))"
+          : "linear-gradient(90deg, rgba(251,191,36,0.95), rgba(245,158,11,0.85))";
+    };
+
+    updateToggleHighlight();
+    window.addEventListener("resize", updateToggleHighlight);
+    return () => window.removeEventListener("resize", updateToggleHighlight);
+  }, [activeProgramTab]);
+
+  useEffect(() => {
+    if (catalogLength <= 1) {
+      return () => {};
+    }
+
+    cycleStartRef.current = performance.now();
+
+    const tick = (timestamp) => {
+      const elapsed = timestamp - cycleStartRef.current;
+      const progress = Math.min(elapsed / CAROUSEL_DURATION, 1);
+      setCarouselProgress(progress);
+      if (progress >= 1) {
+        cycleStartRef.current = timestamp;
+        setActiveEventIndex((prev) => {
+          const next = (prev + 1) % catalogLength;
+          const meta = getDirectionMeta(prev, next);
+          setCardDirection(meta.enter === "next" ? 1 : -1);
+          setExitingCard({
+            key: `${activeProgramTab}-${activeCatalog[prev]?.title}-${prev}`,
+            data: activeCatalog[prev],
+            direction: meta.exit,
+          });
+          if (exitTimeoutRef.current) {
+            clearTimeout(exitTimeoutRef.current);
+          }
+          exitTimeoutRef.current = window.setTimeout(() => {
+            setExitingCard(null);
+            exitTimeoutRef.current = null;
+          }, CARD_TRANSITION_MS);
+          return next;
+        });
+        return;
+      }
+      carouselFrameRef.current = requestAnimationFrame(tick);
+    };
+
+    carouselFrameRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (carouselFrameRef.current) {
+        cancelAnimationFrame(carouselFrameRef.current);
+      }
+      if (exitTimeoutRef.current) {
+        clearTimeout(exitTimeoutRef.current);
+        exitTimeoutRef.current = null;
+      }
+    };
+  }, [activeProgramTab, activeEventIndex, catalogLength, activeCatalog, getDirectionMeta]);
 
   const handleNavClick = (event, index) => {
     event.preventDefault();
@@ -777,84 +1049,159 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="space-y-10">
-              <div>
-                <div className="flex flex-wrap items-baseline justify-between gap-4">
-                  <h3 className="text-2xl font-semibold text-white">
-                    Events ({eventsCatalog.length})
-                  </h3>
-                  <p className="text-xs uppercase tracking-[0.5em] text-slate-500">
-                    March 2025
-                  </p>
-                </div>
-                <div className="mt-4 grid gap-6 md:grid-cols-3">
-                  {eventsCatalog.map((item) => (
-                    <article
-                      key={item.title}
-                      className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/5 p-4 text-slate-200 shadow-[0_10px_50px_rgba(5,6,17,0.55)] backdrop-blur"
-                    >
-                      <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40">
-                        <Image
-                          src={item.image}
-                          alt={`${item.title} poster`}
-                          width={420}
-                          height={260}
-                          className="h-40 w-full object-cover"
-                          sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 90vw"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <p className="text-xs uppercase tracking-[0.4em] text-cyan-300">
-                          Flagship Event
-                        </p>
-                        <h4 className="text-xl font-semibold text-white">{item.title}</h4>
-                        <p className="text-sm text-slate-300">{item.date}</p>
-                      </div>
-                    </article>
-                  ))}
-                </div>
+            <div className="space-y-8">
+              <div
+                ref={programToggleContainerRef}
+                className="relative mx-auto flex max-w-xl items-center gap-2 rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[0.85rem] font-semibold uppercase tracking-[0.15em] text-slate-200 shadow-[0_15px_50px_rgba(5,6,17,0.45)] backdrop-blur"
+                role="tablist"
+                aria-label="Events and workshops selector"
+              >
+                <span
+                  ref={programToggleHighlightRef}
+                  className="absolute inset-y-1 left-1 z-0 rounded-full opacity-0 transition-all duration-300 ease-out"
+                  aria-hidden
+                />
+                {[
+                  { key: "events", label: `Events (${eventsCatalog.length})` },
+                  { key: "workshops", label: `Workshops (${workshopCatalog.length})` },
+                ].map((item, index) => (
+                  <button
+                    key={item.key}
+                    ref={(el) => (programToggleRefs.current[index] = el)}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeProgramTab === item.key}
+                    className={`relative z-10 flex-1 rounded-full px-4 py-2 text-[0.85rem] uppercase tracking-[0.05em] transition-colors ${
+                      activeProgramTab === item.key
+                        ? "text-[#040611]"
+                        : "text-slate-400"
+                    }`}
+                    onClick={() => handleProgramTabChange(item.key)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
               </div>
 
-              <div>
-                <div className="flex flex-wrap items-baseline justify-between gap-4">
-                  <h3 className="text-2xl font-semibold text-white">
-                    Workshops ({workshopCatalog.length})
-                  </h3>
-                  <p className="text-xs uppercase tracking-[0.5em] text-slate-500">
-                    Guided Labs &amp; Mentorship
-                  </p>
-                </div>
-                <div className="mt-4 grid gap-6 md:grid-cols-3">
-                  {workshopCatalog.map((item) => (
-                    <article
-                      key={item.title}
-                      className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/5 p-4 text-slate-200 shadow-[0_10px_50px_rgba(5,6,17,0.55)] backdrop-blur"
-                    >
-                      <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+              <CarouselControls
+                className="carousel-controls--floating md:hidden justify-center"
+                onPrev={() => stepBy(-1)}
+                onNext={() => stepBy(1)}
+              />
+
+              <div className="relative mx-auto w-full max-w-4xl">
+                <div className="card-orbit-ring card-orbit-ring--top" aria-hidden />
+                <div className="card-orbit-ring card-orbit-ring--bottom" aria-hidden />
+                {exitingCard?.data && (
+                  <article
+                    key={`exit-${exitingCard.key}`}
+                    className={`card-overlay absolute inset-0 z-10 rounded-3xl border border-white/10 bg-white/5 p-5 text-slate-200 shadow-[0_15px_60px_rgba(5,6,17,0.45)] backdrop-blur ${exitAnimationClass}`}
+                    aria-hidden
+                  >
+                    <div className="mb-4 h-1 rounded-full bg-white/10">
+                      <span className={`block h-full rounded-full bg-gradient-to-r ${progressGradientClass}`} style={{ width: "100%" }} />
+                    </div>
+                    <div className="flex flex-col gap-6 lg:flex-row">
+                      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/40 lg:max-w-sm">
                         <Image
-                          src={item.image}
-                          alt={`${item.title} poster`}
-                          width={420}
-                          height={260}
-                          className="h-40 w-full object-cover"
-                          sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 90vw"
+                          src={exitingCard.data.image}
+                          alt={`${exitingCard.data.title} poster`}
+                          fill
+                          className="object-cover"
+                          sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
                         />
                       </div>
-                      <div className="space-y-2">
-                        <p className="text-xs uppercase tracking-[0.4em] text-amber-200">
-                          Workshop Experience
+                      <div className="flex flex-1 flex-col gap-4">
+                        <div className="space-y-2">
+                          <p className={`text-xs uppercase tracking-[0.4em] ${accentLabelClass}`}>
+                            {descriptorLabel}
+                          </p>
+                          <h4 className="text-3xl font-semibold text-white">{exitingCard.data.title}</h4>
+                          <p className="text-sm text-slate-300">{exitingCard.data.date}</p>
+                        </div>
+                        <p className="text-base leading-relaxed text-slate-200">
+                          {exitingCard.data.description}
                         </p>
-                        <h4 className="text-xl font-semibold text-white">{item.title}</h4>
-                        <p className="text-sm text-slate-300">{item.date}</p>
                       </div>
-                    </article>
-                  ))}
+                    </div>
+                  </article>
+                )}
+                {activeCard ? (
+                  <article
+                    key={`${activeProgramTab}-${activeCard.title}`}
+                    className={`relative z-20 rounded-3xl border border-white/10 bg-white/5 p-5 text-slate-200 shadow-[0_15px_60px_rgba(5,6,17,0.55)] backdrop-blur focus:outline-none focus-visible:ring-2 ${focusRingClass} ${cardAnimationClass}`}
+                    onPointerDown={handlePointerDown}
+                    onPointerUp={handlePointerUp}
+                    onPointerLeave={handlePointerLeave}
+                    onKeyDown={handleCardKeyDown}
+                    role="region"
+                    aria-label={`${activeProgramTab === "events" ? "Event" : "Workshop"} highlight`}
+                    tabIndex={0}
+                  >
+                    <span className="sr-only" aria-live="polite">
+                      {`${activeCard.title} scheduled for ${activeCard.date}`}
+                    </span>
+                    <div className="mb-4 h-1 rounded-full bg-white/10" aria-hidden>
+                      <span
+                        className={`block h-full rounded-full bg-gradient-to-r ${progressGradientClass}`}
+                        style={{ width: `${displayProgress * 100}%` }}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-6 lg:flex-row">
+                      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/40 lg:max-w-sm">
+                        <Image
+                          src={activeCard.image}
+                          alt={`${activeCard.title} poster`}
+                          fill
+                          className="object-cover"
+                          sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
+                        />
+                      </div>
+                      <div className="flex flex-1 flex-col gap-4">
+                        <div className="space-y-2">
+                          <p className={`text-xs uppercase tracking-[0.4em] ${accentLabelClass}`}>
+                            {descriptorLabel}
+                          </p>
+                          <h4 className="text-3xl font-semibold text-white">{activeCard.title}</h4>
+                          <p className="text-sm text-slate-300">{activeCard.date}</p>
+                        </div>
+                        <p className="text-base leading-relaxed text-slate-200">
+                          {activeCard.description}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-4">
+                          <a
+                            href={activeCard.registerLink}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className={`inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold uppercase tracking-[0.3em] transition ${accentButtonClass}`}
+                          >
+                            Register
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ) : (
+                  <div className="rounded-3xl border border-dashed border-white/20 bg-white/0 p-6 text-center text-slate-400">
+                    More program details will be published shortly.
+                  </div>
+                )}
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs uppercase tracking-[0.4em] text-slate-500">
+                  <span>
+                    {String(catalogLength ? activeEventIndex + 1 : 0).padStart(2, "0")} / {String(catalogLength).padStart(2, "0")}
+                  </span>
+                  <CarouselControls
+                    className="hidden md:flex md:justify-end"
+                    onPrev={() => stepBy(-1)}
+                    onNext={() => stepBy(1)}
+                  />
                 </div>
               </div>
             </div>
 
             <p className="text-sm text-slate-400">
-              Scroll right to catch Tronicals after mapping out your perfect schedule.
+              Swipe left or right on the spotlight card (or let the progress bar auto-advance) and scroll right to catch Tronicals next.
             </p>
           </div>
           </div>
@@ -885,13 +1232,12 @@ export default function Home() {
                   key={`${issue.volume}-${issue.issue}`}
                   className="flex flex-col gap-5 rounded-3xl border border-white/10 bg-white/5 p-5 text-slate-200 shadow-[0_15px_50px_rgba(5,6,17,0.55)] backdrop-blur"
                 >
-                  <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-black/40">
                     <Image
                       src={issue.image}
                       alt={`${issue.volume} ${issue.issue}`}
-                      width={420}
-                      height={260}
-                      className="h-48 w-full object-cover"
+                      fill
+                      className="object-cover"
                       sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 90vw"
                     />
                   </div>

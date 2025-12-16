@@ -39,19 +39,23 @@ body {
 .section-scroll {
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+  scrollbar-color: transparent transparent;
 }
 .section-scroll::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
+  background: transparent;
 }
 .section-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 .section-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.35);
+  background: transparent;
   border-radius: 999px;
 }
-.section-scroll::-webkit-scrollbar-thumb:hover {
+.section-scroll:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+}
+.section-scroll:hover::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.5);
 }
 
@@ -318,6 +322,114 @@ body {
   background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(56, 240, 255, 0.25));
   border-radius: inherit;
   border: 1px dashed rgba(255, 255, 255, 0.4);
+}
+
+.card-orbit-ring {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: radial-gradient(circle, rgba(56, 240, 255, 0.12), transparent 70%);
+  filter: blur(0px);
+  box-shadow: 0 10px 40px rgba(5, 6, 17, 0.4), inset 0 0 15px rgba(56, 240, 255, 0.08);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-orbit-ring--top {
+  top: -18px;
+  height: 130px;
+  opacity: 0.4;
+}
+
+.card-orbit-ring--bottom {
+  bottom: -18px;
+  height: 160px;
+  opacity: 0.35;
+}
+
+.card-overlay {
+  pointer-events: none;
+}
+
+@keyframes card-slide-next {
+  0% {
+    opacity: 0;
+    transform: translate3d(40px, 15px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes card-slide-prev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40px, 15px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.card-animate-next {
+  animation: card-slide-next 0.6s ease forwards;
+}
+
+.card-animate-prev {
+  animation: card-slide-prev 0.6s ease forwards;
+}
+
+.card-animate-next-reverse {
+  animation: card-slide-next 0.55s ease-out reverse forwards;
+}
+
+.card-animate-prev-reverse {
+  animation: card-slide-prev 0.55s ease-out reverse forwards;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.carousel-controls--floating {
+  width: 100%;
+}
+
+.carousel-controls button {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-controls button:hover {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.carousel-controls button svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 767px) {
+  .carousel-controls--floating {
+    width: 100%;
+    justify-content: center;
+    gap: 0.75rem;
+  }
 }
 
 @media (max-width: 767px) {
