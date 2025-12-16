@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const navItems = [
@@ -9,24 +10,95 @@ const navItems = [
   { label: "Tronicals", href: "#tronicals" },
 ];
 
-const spotlightCards = [
+const eventsCatalog = [
   {
-    title: "Workshops",
-    description:
-      "Hands-on labs covering circuit design, rapid prototyping, and embedded firmware essentials.",
-    accent: "#38f0ff",
+    title: "Enigma",
+    date: "Saturday, 29th March 2025",
+    image: "/images/events_24/Enigma.png",
   },
   {
-    title: "Showcase",
-    description:
-      "Student-built hardware demos, interactive art, and proof-of-concept experiments on display.",
-    accent: "#a288ff",
+    title: "Dhruva",
+    date: "Sunday, 30th March 2025",
+    image: "/images/events_24/Dhruva.png",
   },
   {
-    title: "Mentors",
-    description:
-      "Industry experts and alumni guiding teams through design reviews and pitch polish sessions.",
-    accent: "#ffb347",
+    title: "Code Currents",
+    date: "Wednesday, 26th March 2025",
+    image: "/images/events_24/Codecurrents.png",
+  },
+  {
+    title: "Colloquium",
+    date: "Saturday, 29th March 2025",
+    image: "/images/events_24/Colloquium.png",
+  },
+  {
+    title: "Capture Currents",
+    date: "Wednesday, 26th March 2025",
+    image: "/images/events_24/Capturecurrents.png",
+  },
+  {
+    title: "Ohm Raider",
+    date: "Friday, 28th March 2025",
+    image: "/images/events_24/ohm.png",
+  },
+];
+
+const workshopCatalog = [
+  {
+    title: "Synthetic Calligraphy with Deep Learning",
+    date: "Saturday, 29th March 2025",
+    image: "/images/workshops_24/ml.jpeg",
+  },
+  {
+    title: "Blockvest: Powering Investment Platform with Blockchain Technology",
+    date: "Saturday, 29th March 2025",
+    image: "/images/workshops_24/software.jpeg",
+  },
+  {
+    title: "Mapping Spaces Digitally with ESP8266 and IOT",
+    date: "Sunday, 30th March 2025",
+    image: "/images/workshops_24/hardware.jpeg",
+  },
+  {
+    title: "Physical Design Implementation of SPI using Qflow Tool",
+    date: "29th & 30th March 2025",
+    image: "/images/workshops_24/mevan.jpeg",
+  },
+  {
+    title: "Understanding the Core of Development",
+    date: "Sunday, 30th March 2025",
+    image: "/images/workshops_24/linuxgit.jpeg",
+  },
+  {
+    title: "PID Controllers using Simulink",
+    date: "Saturday, 29th March 2025",
+    image: "/images/workshops_24/pid.jpeg",
+  },
+  {
+    title: "Remarkskill: Artificial intelligence with ML and Data Science",
+    date: "29th & 30th March 2025",
+    image: "/images/workshops_24/remarkskill.jpeg",
+  },
+];
+
+const tronicalsIssues = [
+  {
+    volume: "Volume 10",
+    issue: "Issue 1",
+    image: "/images/tronicals/issue_1.png",
+    pdf: "/tronicals/2024/issue1.pdf",
+  },
+  {
+    volume: "Volume 10",
+    issue: "Issue 2",
+    image: "/images/tronicals/issue_2.png",
+    pdf: "/tronicals/2024/issue2.pdf",
+  },
+  {
+    volume: "Volume 11",
+    issue: "Issue 1",
+    image: "/images/tronicals/issue_1_2025.png",
+    pdf: "/tronicals/2025/issue1.pdf",
   },
 ];
 
@@ -50,8 +122,346 @@ const circuitNodes = [
   { top: "80%", left: "38%", delay: "7s" },
 ];
 
+const missionStatements = [
+  {
+    title: "Our Vision",
+    description:
+      "To foster innovation in electrical and electronics engineering through collaborative learning, research, and industry interaction.",
+  },
+  {
+    title: "Our Mission",
+    description:
+      "To create a platform for students to showcase their technical prowess, learn from experts, and build lasting connections in the field of electronics.",
+  },
+];
+
+const teamSections = [
+  {
+    title: "General Secretary",
+    members: [
+      {
+        name: "SANDEEP SRINIVASAN",
+        image: "/images/Currents_Team25/OB/Sandeep_Srinivasan.jpeg",
+        email: "sand456a59@gmail.com",
+      },
+      {
+        name: "Vikas Sagi",
+        image: "/images/Currents_Team25/OB/Vikas.png",
+      },
+    ],
+  },
+  {
+    title: "Joint Secretary",
+    members: [
+      {
+        name: "Vidula A R",
+        image: "/images/Currents_Team25/OB/Vidula_AR.jpg",
+        email: "vidula.ravikumar@gmail.com",
+      },
+      {
+        name: "Priyadarsan S T",
+        image: "/images/Currents_Team25/OB/priyadarsan_kanchanamala.JPG",
+        email: "priyanelec@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "Guest Lectures",
+    members: [
+      {
+        name: "Rutuja Mukund Bidwai",
+        image: "/images/Currents_Team25/GL/Rutuja.jpeg",
+        email: "rutujabidwai13@gmail.com",
+      },
+      {
+        name: "Hariprasad Sivakumar",
+        image: "/images/Currents_Team25/GL/Hari_Prasad.jpeg",
+      },
+    ],
+  },
+  {
+    title: "Publicity",
+    members: [
+      {
+        name: "S Aravindh Krishna",
+        image: "/images/Currents_Team25/Publicity/S_Aravindh_Krishna.jpg",
+        email: "aravindhsezhiyan@gmail.com",
+      },
+      {
+        name: "Akash",
+        image: "/images/Currents_Team25/Publicity/Akash_M.jpeg",
+        email: "akash.14.9.3.8@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "Social Responsibility",
+    members: [
+      {
+        name: "Visalakshi M",
+        image: "/images/Currents_Team25/SR/Visalakshi_M.jpg",
+        email: "visa2014uma@gmail.com",
+      },
+      {
+        name: "Nivedita Dhar",
+        image: "/images/Currents_Team25/SR/Nivedita_Dhar.JPG",
+        email: "niveditadhar2003@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "Ambience",
+    members: [
+      {
+        name: "Priya Darshni S",
+        image: "/images/Currents_Team25/Ambience/Priya_Darshni.jpeg",
+        email: "sbpriyadarshni18@gmail.com",
+      },
+      {
+        name: "Akshaya Pandian",
+        image: "/images/Currents_Team25/Ambience/Akshaya_Pandian.jpg",
+        email: "akshayapandian2330@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "Workshops",
+    members: [
+      {
+        name: "Srinithi N",
+        image: "/images/Currents_Team25/Workshops/Srinithi_N.jpg",
+        email: "srinithi.nitt@gmail.com",
+      },
+      {
+        name: "Yash Chavan",
+        image: "/images/Currents_Team25/Workshops/Yash_Chavan.jpg",
+        email: "chavanyash31104@gmail.com",
+      },
+      {
+        name: "Abhinay Sai",
+        image: "/images/Currents_Team25/Workshops/Abhinay_sai.jpg",
+        email: "abhinaysai16@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "Organising Committee",
+    members: [
+      {
+        name: "HARESH KUMAR G S",
+        image: "/images/Currents_Team25/OC/Haresh_Kumar_G_S.png",
+        email: "107122038@nitt.edu",
+      },
+      {
+        name: "Mahalakshmi Karikalan",
+        image: "/images/Currents_Team25/OC/Mahalakshmi_K.jpeg",
+        email: "mahalk1403@gmail.com",
+      },
+      {
+        name: "Aniruddhan V",
+        image: "/images/Currents_Team25/OC/Aniruddhan_V.png",
+        email: "aniruddhan.vijay@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "Quality Assurance",
+    members: [
+      {
+        name: "Yeswanth Naidu",
+        image: "/images/Currents_Team25/QA/Y_Yeswanth_Naidu.jpg",
+        email: "yeswanth17842@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "Content",
+    members: [
+      {
+        name: "Kartik Aashish",
+        image: "/images/Currents_Team25/Content/Kartik_Aashish.png",
+        email: "kartikaashish5555@gmail.com",
+      },
+      {
+        name: "Yashvi Chauhan",
+        image: "/images/Currents_Team25/Content/Yashvi_Chauhan.jpg",
+        email: "yashvichauhan1729@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "Public Relations & Hospitality",
+    members: [
+      {
+        name: "SRIKUMARAN SS",
+        image: "/images/Currents_Team25/PR/Srikumaran_SS.png",
+        email: "srikumaran5557@gmail.com",
+      },
+      {
+        name: "Mohammed Sajid",
+        image: "/images/Currents_Team25/PR/mohammed_sajid.jpeg",
+        email: "Mohammedsajid839@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "Design",
+    members: [
+      {
+        name: "Diksha Gulati",
+        image: "/images/Currents_Team25/Design/Diksha_Gulati_Design.jpg",
+        email: "dgulati0639@gmail.com",
+      },
+      {
+        name: "Priyanka Kutiyare",
+        image: "/images/Currents_Team25/Design/priyanka_kutiyare.jpg",
+        email: "priyankakutiyare22@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "Events",
+    members: [
+      {
+        name: "Jay Satvara",
+        image: "/images/Currents_Team25/Events/Jay_Satvara.jpg",
+        email: "jaysatvara@gmail.com",
+      },
+      {
+        name: "Patel Dishant",
+        image: "/images/Currents_Team25/Events/Dishant_Patel.jpeg",
+        email: "dishantp063@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "Webops",
+    members: [
+      {
+        name: "Piyush Singh",
+        image: "/images/Currents_Team25/Webops/Piyush_Singh.jpg",
+        email: "piyush0411singh@gmail.com",
+      },
+      {
+        name: "Viswa R K",
+        image: "/images/Currents_Team25/Webops/Viswa_RK.jpg",
+        email: "rkviswakrishnan@gmail.com",
+      },
+      {
+        name: "Harish",
+        image: "/images/Currents_Team25/Webops/Harish_GS.jpg",
+        email: "harishgs145@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "Marketing",
+    members: [
+      {
+        name: "Mukilvarshan S",
+        image: "/images/Currents_Team25/Marketing/Mukilvarshan_S.jpg",
+        email: "mukilvarsh@gmail.com",
+      },
+      {
+        name: "Prassanth Iyappan",
+        image: "/images/Currents_Team25/Marketing/Prassant.png",
+      },
+    ],
+  },
+  {
+    title: "Excomm",
+    members: [
+      {
+        name: "Jayashree C",
+        image: "/images/Currents_Team25/Excomms/Jayashree_Chandrapragash.JPG",
+        email: "jayashree267geo@gmail.com",
+      },
+      {
+        name: "Aditya Janga",
+        image: "/images/Currents_Team25/Excomms/Aditya.jpg",
+        email: "adityajanga2004@gmail.com",
+      },
+      {
+        name: "Harini S",
+        image: "/images/Currents_Team25/Excomms/Harini_Soundarapandian.jpg",
+        email: "12104harini2122@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "Joint Executive Member",
+    members: [
+      {
+        name: "Pramod Teja Madduri",
+        image: "/images/Currents_Team25/OB/PRAMOD_TEJA_MADDURI.jpg",
+        email: "mpramodteja0509@gmail.com",
+      },
+      {
+        name: "Madhumitha",
+        image: "/images/Currents_Team25/OB/Madhumitha.jpg",
+        email: "madhumithadhamodaran100@gmail.com",
+      },
+      {
+        name: "Sumiran",
+        image: "/images/Currents_Team25/OB/sumiran.jpg",
+        email: "sumiranrathore07@gmail.com",
+      },
+      {
+        name: "R Premesh Muthukumar",
+        image: "/images/Currents_Team25/OB/Premesh.jpg",
+        email: "premeshtheultimate@gmail.com",
+      },
+    ],
+  },
+  {
+    title: "General Executive Member",
+    members: [
+      {
+        name: "Rithik Anand",
+        image: "/images/Currents_Team25/OB/Rithik_Anand.png",
+        email: "rikistar005@gmail.com",
+      },
+      {
+        name: "Vishnupriya",
+        image: "/images/Currents_Team25/OB/Vishnupriya.png",
+      },
+    ],
+  },
+  {
+    title: "Post Graduate Secretary",
+    members: [
+      {
+        name: "Himanshu Makhwana",
+        image: "/images/Currents_Team25/OB/Himanshu.png",
+      },
+      {
+        name: "Mustafa Husain",
+        image: "/images/Currents_Team25/OB/Mustafa.png",
+      },
+    ],
+  },
+  {
+    title: "PhD Secretary",
+    members: [
+      {
+        name: "Venkatesh M",
+        image: "/images/Currents_Team25/OB/Venkatesh.png",
+      },
+    ],
+  },
+];
+
+const defaultLinkedIn = "https://linkedin.com/company/currents-nitt";
+
+const teamMembers = teamSections.flatMap((section) =>
+  section.members.map((member) => ({
+    ...member,
+    section: section.title,
+  }))
+);
+
 const sectionBaseClasses =
-  "section-panel min-w-full snap-start px-6 pb-16 pt-28 sm:pt-24 md:px-16 md:py-16 lg:px-24";
+  "section-panel min-w-full snap-start px-6 pb-16 pt-28 sm:pt-24 md:px-16 md:py-16 lg:px-24 flex h-[100svh]";
 
 function CircuitField() {
   return (
@@ -92,6 +502,42 @@ function LogoBadge({ className = "" }) {
     >
       <span className="logo-image-slot" />
     </div>
+  );
+}
+
+function MailIcon(props) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden
+      {...props}
+    >
+      <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.5" />
+      <path d="m5 7 7 6 7-6" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function LinkedInIcon(props) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden
+      {...props}
+    >
+      <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M8 17V10M8 7.5h.01M12 17v-4.2A1.8 1.8 0 0 1 15.6 12v5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
@@ -171,10 +617,11 @@ export default function Home() {
       <CircuitField />
       <main
         ref={mainRef}
-        className="relative flex min-h-screen snap-x snap-mandatory overflow-x-auto scroll-smooth pb-40 hide-scrollbar"
+        className="relative flex min-h-screen snap-x snap-mandatory overflow-x-auto scroll-smooth hide-scrollbar"
       >
         <section id="home" className={`${sectionBaseClasses} home-panel`}>
-          <div className="flex min-h-[calc(100svh-190px)] flex-col justify-between gap-8 lg:min-h-[calc(100vh-240px)] lg:flex-row lg:items-end lg:justify-end">
+          <div className="section-scroll h-full w-full pr-2">
+            <div className="flex min-h-full flex-col justify-between gap-8 pb-16 lg:flex-row lg:items-end lg:justify-end lg:pb-24">
             <div className="flex-1 space-y-6">
               <p className="text-sm uppercase tracking-[0.4em] text-slate-400">
                 Symposium Series
@@ -208,158 +655,279 @@ export default function Home() {
               </a>
             </div>
           </div>
+          </div>
         </section>
 
         <section id="about" className={sectionBaseClasses}>
-          <div className="flex h-full flex-col justify-between gap-12 md:flex-row">
-            <div className="max-w-xl space-y-6">
-              <p className="text-sm uppercase tracking-[0.4em] text-slate-400">
-                About Currents
-              </p>
-              <h2 className="text-4xl font-semibold text-white md:text-5xl">
-                We orchestrate experiences that power imagination.
-              </h2>
-              <p className="text-base text-slate-300 md:text-lg">
-                Currents &#39;26 is curated by the Electronics Innovation Council to celebrate
-                cross-disciplinary hardware, firmware, and design talent. We build a
-                sandbox where ambitious teams collide, co-create, and launch bold ideas
-                that reshape how people interact with technology.
-              </p>
-              <div className="grid grid-cols-2 gap-6 text-sm text-slate-200 md:text-base">
-                <div>
-                  <p className="text-4xl font-semibold text-cyan-300">72+</p>
-                  <p className="text-slate-400">Universities represented</p>
-                </div>
-                <div>
-                  <p className="text-4xl font-semibold text-amber-200">1400+</p>
-                  <p className="text-slate-400">Participants on-site</p>
-                </div>
-                <div>
-                  <p className="text-4xl font-semibold text-fuchsia-200">36</p>
-                  <p className="text-slate-400">Mentor hours scheduled</p>
-                </div>
-                <div>
-                  <p className="text-4xl font-semibold text-emerald-200">120</p>
-                  <p className="text-slate-400">Prototype demos</p>
+          <div className="section-scroll section-scroll-edge h-full w-full pr-2">
+            <div className="flex h-full flex-col gap-10">
+            <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+              <div className="space-y-6">
+                <p className="text-sm uppercase tracking-[0.4em] text-slate-400">
+                  About Currents
+                </p>
+                <h2 className="text-4xl font-semibold text-white md:text-5xl">
+                  The Annual Technical Symposium of the EEE Department.
+                </h2>
+                <p className="text-base text-slate-300 md:text-lg">
+                  We preserve the original About page narrative by pulling its real content
+                  into this scrollytelling canvas. Currents &#39;26 celebrates collaborative
+                  learning, research bridges with industry, and the people-first culture
+                  that keeps every circuit of the fest humming.
+                </p>
+                <p className="text-sm text-slate-400">
+                  From accommodation to ambience, each vertical is run by a crew whose work
+                  is transparent here—names, faces, and contact trails intact.
+                </p>
+              </div>
+              <div className="flex flex-1 flex-col gap-4 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-300">
+                  Vision & Mission
+                </h3>
+                <div className="grid gap-4">
+                  {missionStatements.map((item) => (
+                    <article
+                      key={item.title}
+                      className="rounded-2xl border border-white/10 bg-white/5 p-4 text-slate-200"
+                    >
+                      <h4 className="text-lg font-semibold text-white">{item.title}</h4>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                        {item.description}
+                      </p>
+                    </article>
+                  ))}
                 </div>
               </div>
             </div>
-            <div className="flex flex-1 flex-col justify-end space-y-6 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur">
-              <h3 className="text-lg font-semibold uppercase tracking-[0.2em] text-slate-200">
-                Highlights
-              </h3>
-              <ul className="space-y-4 text-sm text-slate-200">
-                <li className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-cyan-400" />
-                  Analog revival labs exploring tactile human-device interfaces.
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-amber-300" />
-                  Cross-campus hack tracks with lightning mentor reviews.
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-fuchsia-300" />
-                  Open gallery night showcasing Tronicals installations.
-                </li>
-              </ul>
+
+            <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-white/10 to-white/0 p-6 backdrop-blur">
+              <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <p className="text-sm uppercase tracking-[0.4em] text-slate-400">
+                    Team Currents
+                  </p>
+                  <h3 className="text-3xl font-semibold text-white">
+                    Meet every crew member exactly as shown on the classic About page.
+                  </h3>
+                </div>
+                <p className="text-sm text-slate-400 md:max-w-sm">
+                  Photos, spellings, and email handles are restored verbatim so visitors
+                  can jump straight into conversations with the right owners.
+                </p>
+              </div>
+              <div className="team-grid">
+                {teamMembers.map((member) => (
+                  <article key={`${member.section}-${member.name}`} className="team-card">
+                    <div className="team-member-photo-wrap">
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        width={220}
+                        height={220}
+                        className="team-member-photo"
+                        sizes="220px"
+                      />
+                    </div>
+                    <div className="team-member-meta">
+                      <p className="team-member-name">{member.name}</p>
+                      <p className="team-member-role">{member.section}</p>
+                    </div>
+                    <div className="team-member-links">
+                      {member.email && (
+                        <a
+                          href={`mailto:${member.email}`}
+                          className="team-icon-link"
+                          aria-label={`Email ${member.name}`}
+                        >
+                          <MailIcon className="team-icon" />
+                        </a>
+                      )}
+                      <a
+                        href={member.linkedin ?? defaultLinkedIn}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="team-icon-link"
+                        aria-label={`LinkedIn profile for ${member.name}`}
+                      >
+                        <LinkedInIcon className="team-icon" />
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
+          </div>
           </div>
         </section>
 
         <section id="events" className={sectionBaseClasses}>
-          <div className="flex h-full flex-col gap-12">
+          <div className="section-scroll section-scroll-edge h-full w-full pr-2">
+            <div className="flex h-full flex-col gap-10">
             <div className="space-y-4">
               <p className="text-sm uppercase tracking-[0.4em] text-slate-400">
-                Browse events
+                Events &amp; Workshops
               </p>
               <h2 className="text-4xl font-semibold text-white md:text-5xl">
-                Pick your current.
+                The definitive March 2025 line-up.
               </h2>
+              <p className="text-sm text-slate-400 md:text-base md:max-w-2xl">
+                Explore the flagship competitions, design challenges, and deep-dive workshops
+                that anchor Currents &#39;26. Every listing mirrors the official Events page, so
+                you can plan your weekend without hopping to another tab.
+              </p>
             </div>
-            <div className="grid flex-1 gap-6 md:grid-cols-3">
-              {spotlightCards.map((card) => (
-                <article
-                  key={card.title}
-                  className="rounded-3xl border border-white/5 bg-white/5 p-6 text-slate-200 shadow-[0_10px_60px_rgba(5,6,17,0.6)] backdrop-blur"
-                >
-                  <div
-                    className="mb-4 h-1 w-12 rounded-full"
-                    style={{ background: card.accent }}
-                  />
-                  <h3 className="text-2xl font-semibold text-white">{card.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed">{card.description}</p>
-                </article>
-              ))}
+
+            <div className="space-y-10">
+              <div>
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <h3 className="text-2xl font-semibold text-white">
+                    Events ({eventsCatalog.length})
+                  </h3>
+                  <p className="text-xs uppercase tracking-[0.5em] text-slate-500">
+                    March 2025
+                  </p>
+                </div>
+                <div className="mt-4 grid gap-6 md:grid-cols-3">
+                  {eventsCatalog.map((item) => (
+                    <article
+                      key={item.title}
+                      className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/5 p-4 text-slate-200 shadow-[0_10px_50px_rgba(5,6,17,0.55)] backdrop-blur"
+                    >
+                      <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+                        <Image
+                          src={item.image}
+                          alt={`${item.title} poster`}
+                          width={420}
+                          height={260}
+                          className="h-40 w-full object-cover"
+                          sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 90vw"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <p className="text-xs uppercase tracking-[0.4em] text-cyan-300">
+                          Flagship Event
+                        </p>
+                        <h4 className="text-xl font-semibold text-white">{item.title}</h4>
+                        <p className="text-sm text-slate-300">{item.date}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <h3 className="text-2xl font-semibold text-white">
+                    Workshops ({workshopCatalog.length})
+                  </h3>
+                  <p className="text-xs uppercase tracking-[0.5em] text-slate-500">
+                    Guided Labs &amp; Mentorship
+                  </p>
+                </div>
+                <div className="mt-4 grid gap-6 md:grid-cols-3">
+                  {workshopCatalog.map((item) => (
+                    <article
+                      key={item.title}
+                      className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/5 p-4 text-slate-200 shadow-[0_10px_50px_rgba(5,6,17,0.55)] backdrop-blur"
+                    >
+                      <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+                        <Image
+                          src={item.image}
+                          alt={`${item.title} poster`}
+                          width={420}
+                          height={260}
+                          className="h-40 w-full object-cover"
+                          sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 90vw"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <p className="text-xs uppercase tracking-[0.4em] text-amber-200">
+                          Workshop Experience
+                        </p>
+                        <h4 className="text-xl font-semibold text-white">{item.title}</h4>
+                        <p className="text-sm text-slate-300">{item.date}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className="text-sm text-slate-400">
-              Scroll right to dive into Tronicals and explore the full circuit art showcase.
-            </div>
+
+            <p className="text-sm text-slate-400">
+              Scroll right to catch Tronicals after mapping out your perfect schedule.
+            </p>
+          </div>
           </div>
         </section>
 
         <section id="tronicals" className={sectionBaseClasses}>
-          <div className="flex h-full flex-col gap-10 md:flex-row">
-            <div className="flex-1 space-y-6">
+          <div className="section-scroll section-scroll-edge h-full w-full pr-2">
+            <div className="flex h-full flex-col gap-10">
+            <div className="space-y-5">
               <p className="text-sm uppercase tracking-[0.4em] text-slate-400">
-                Tronicals
+                Tronicals Magazine
               </p>
               <h2 className="text-4xl font-semibold text-white md:text-5xl">
-                Living circuits, kinetic art, and sonic lightscapes.
+                Two issues a year, chronicling the brightest circuitry stories.
               </h2>
               <p className="text-base text-slate-300 md:text-lg">
-                The Tronicals pavilion is an immersive playground where circuitry meets
-                storytelling. Teams bend light, motion, and sound into responsive
-                sculptures that pulse with the energy of the crowd.
+                Tronicals is the in-house magazine curated by the EEE Department. Each
+                biannual issue captures essays, interviews, and prototype diaries straight
+                from the labs of NITT. The excerpts below match the official Tronicals
+                archive so visitors can download the most recent PDFs without leaving this
+                page.
               </p>
-              <div className="space-y-4 text-sm text-slate-200">
-                <p>Featured experiences:</p>
-                <ul className="space-y-2">
-                  <li className="flex items-center gap-3">
-                    <span className="h-2 w-2 rounded-full bg-cyan-400" />
-                    Modular synth garden with AI-guided patch routing.
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="h-2 w-2 rounded-full bg-amber-300" />
-                    Projection-mapped PCB murals reacting to audience gestures.
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="h-2 w-2 rounded-full bg-fuchsia-300" />
-                    Collaborative circuit weaving wall for first-time makers.
-                  </li>
-                </ul>
-              </div>
             </div>
-            <div className="flex flex-1 flex-col justify-end rounded-3xl border border-white/10 bg-gradient-to-br from-white/10 to-white/0 p-8 backdrop-blur">
-              <h3 className="text-lg font-semibold uppercase tracking-[0.3em] text-slate-200">
-                Residency Slots
-              </h3>
-              <div className="mt-6 grid grid-cols-2 gap-4 text-slate-100">
-                <div className="rounded-2xl border border-white/10 p-4 text-center">
-                  <p className="text-3xl font-semibold text-cyan-200">08</p>
-                  <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
-                    Visual labs
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-white/10 p-4 text-center">
-                  <p className="text-3xl font-semibold text-amber-200">05</p>
-                  <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
-                    Sonic pods
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-white/10 p-4 text-center">
-                  <p className="text-3xl font-semibold text-fuchsia-200">12</p>
-                  <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
-                    Micro residencies
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-white/10 p-4 text-center">
-                  <p className="text-3xl font-semibold text-emerald-200">24</p>
-                  <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
-                    Open benches
-                  </p>
-                </div>
-              </div>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {tronicalsIssues.map((issue) => (
+                <article
+                  key={`${issue.volume}-${issue.issue}`}
+                  className="flex flex-col gap-5 rounded-3xl border border-white/10 bg-white/5 p-5 text-slate-200 shadow-[0_15px_50px_rgba(5,6,17,0.55)] backdrop-blur"
+                >
+                  <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+                    <Image
+                      src={issue.image}
+                      alt={`${issue.volume} ${issue.issue}`}
+                      width={420}
+                      height={260}
+                      className="h-48 w-full object-cover"
+                      sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 90vw"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <p className="text-xs uppercase tracking-[0.4em] text-cyan-200">
+                      {issue.volume}
+                    </p>
+                    <h3 className="text-2xl font-semibold text-white">{issue.issue}</h3>
+                    <p className="text-sm text-slate-400">
+                      Published under the Tronicals editorial collective for the respective
+                      semester.
+                    </p>
+                  </div>
+                  <a
+                    href={issue.pdf}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3 text-sm font-semibold uppercase tracking-[0.3em] text-white transition hover:border-white hover:bg-white/10"
+                  >
+                    Download
+                  </a>
+                </article>
+              ))}
             </div>
+
+            <p className="text-sm text-slate-400">
+              Looking for earlier issues? Reach out to the Tronicals desk via{" "}
+              <a
+                href="mailto:eee.currents25@gmail.com"
+                className="text-cyan-300 underline-offset-2 hover:underline"
+              >
+                eee.currents25@gmail.com
+              </a>{" "}
+              and we will send the full archive.
+            </p>
+          </div>
           </div>
         </section>
       </main>

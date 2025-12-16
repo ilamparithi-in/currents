@@ -36,6 +36,29 @@ body {
   display: none;
 }
 
+.section-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+}
+.section-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.section-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.section-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+}
+.section-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.section-scroll-edge {
+  padding-bottom: 4rem;
+}
+
 .floating-nav {
   position: fixed;
   bottom: 24px;
@@ -58,6 +81,94 @@ body {
   flex-wrap: wrap;
 }
 
+.team-grid {
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.team-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.team-card {
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1.5rem;
+  box-shadow: 0 15px 45px rgba(3, 5, 17, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+}
+
+.team-member-photo-wrap {
+  width: 200px;
+  height: 200px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 20px 35px rgba(3, 5, 17, 0.6);
+}
+
+.team-member-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.team-member-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.team-member-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.team-member-role {
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(182, 209, 255, 0.8);
+}
+
+.team-member-links {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.team-icon-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(56, 240, 255, 0.9);
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.team-icon-link:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.team-icon {
+  width: 18px;
+  height: 18px;
+}
+
 .nav-scroll {
   position: relative;
   display: block;
@@ -75,8 +186,8 @@ body {
 
 .nav-highlight {
   position: absolute;
-  top: 50%;
-  left: 0;
+  top: 0%;
+  left: 5px;
   height: 38px;
   border-radius: 999px;
   background: linear-gradient(135deg, rgba(56, 240, 255, 0.28), rgba(162, 136, 255, 0.2));
