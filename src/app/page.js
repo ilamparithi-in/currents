@@ -3,546 +3,13 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Events", href: "#events" },
-  { label: "Tronicals", href: "#tronicals" },
-];
-
-const eventsCatalog = [
-  {
-    title: "Enigma",
-    date: "Saturday, 29th March 2025",
-    image: "/images/events_24/Enigma.png",
-    description:
-      "Race through a cascade of circuit riddles, logic traps, and rapid prototyping sprints that test both your fundamentals and improvisation skills.",
-    registerLink: "https://currents.nitt.edu/register",
-  },
-  {
-    title: "Dhruva",
-    date: "Sunday, 30th March 2025",
-    image: "/images/events_24/Dhruva.png",
-    description:
-      "A flagship hardware hunt where you reverse-engineer clues hidden inside everyday electronics to uncover the final payload.",
-    registerLink: "https://currents.nitt.edu/register",
-  },
-  {
-    title: "Code Currents",
-    date: "Wednesday, 26th March 2025",
-    image: "/images/events_24/Codecurrents.png",
-    description:
-      "A code arena dedicated to firmware, control logic, and automation stacks—ship the cleanest stack under an unforgiving clock.",
-    registerLink: "https://currents.nitt.edu/register",
-  },
-  {
-    title: "Colloquium",
-    date: "Saturday, 29th March 2025",
-    image: "/images/events_24/Colloquium.png",
-    description:
-      "Pitch research-backed ideas to a panel of faculty, alumni, and industry partners who are ready to fund the boldest experiments.",
-    registerLink: "https://currents.nitt.edu/register",
-  },
-  {
-    title: "Capture Currents",
-    date: "Wednesday, 26th March 2025",
-    image: "/images/events_24/Capturecurrents.png",
-    description:
-      "Storytell the festival through a curated photo series that blends technical grit with the human energy of Currents.",
-    registerLink: "https://currents.nitt.edu/register",
-  },
-  {
-    title: "Ohm Raider",
-    date: "Friday, 28th March 2025",
-    image: "/images/events_24/ohm.png",
-    description:
-      "A scavenger-meets-speedrun challenge across campus labs where every clue is hidden inside an electrical anomaly.",
-    registerLink: "https://currents.nitt.edu/register",
-  },
-];
-
-const workshopCatalog = [
-  {
-    title: "Synthetic Calligraphy with Deep Learning",
-    date: "Saturday, 29th March 2025",
-    image: "/images/workshops_24/ml.jpeg",
-    description:
-      "Deploy GAN pipelines that can learn handwriting styles and render custom glyphs right on your tablet.",
-    registerLink: "https://currents.nitt.edu/register",
-  },
-  {
-    title: "Blockvest: Powering Investment Platform with Blockchain Technology",
-    date: "Saturday, 29th March 2025",
-    image: "/images/workshops_24/software.jpeg",
-    description:
-      "Dissect a production-grade blockchain stack and implement governance rules for a mock fintech rollout.",
-    registerLink: "https://currents.nitt.edu/register",
-  },
-  {
-    title: "Mapping Spaces Digitally with ESP8266 and IOT",
-    date: "Sunday, 30th March 2025",
-    image: "/images/workshops_24/hardware.jpeg",
-    description:
-      "Learn to triangulate spaces with ESP8266 beacons, mesh networks, and a realtime dashboard built during the session.",
-    registerLink: "https://currents.nitt.edu/register",
-  },
-  {
-    title: "Physical Design Implementation of SPI using Qflow Tool",
-    date: "29th & 30th March 2025",
-    image: "/images/workshops_24/mevan.jpeg",
-    description:
-      "A silicon-flow intensive where you tape out a compact SPI block using open-source Qflow tooling.",
-    registerLink: "https://currents.nitt.edu/register",
-  },
-  {
-    title: "Understanding the Core of Development",
-    date: "Sunday, 30th March 2025",
-    image: "/images/workshops_24/linuxgit.jpeg",
-    description:
-      "Lean into version control, deployment hygiene, and collaborative coding rituals that keep large teams in sync.",
-    registerLink: "https://currents.nitt.edu/register",
-  },
-  {
-    title: "PID Controllers using Simulink",
-    date: "Saturday, 29th March 2025",
-    image: "/images/workshops_24/pid.jpeg",
-    description:
-      "Tune closed-loop mechanical systems inside Simulink and push the models to physical rigs before the session ends.",
-    registerLink: "https://currents.nitt.edu/register",
-  },
-  {
-    title: "Remarkskill: Artificial intelligence with ML and Data Science",
-    date: "29th & 30th March 2025",
-    image: "/images/workshops_24/remarkskill.jpeg",
-    description:
-      "Build an end-to-end inference workflow that spans data preprocessing, model orchestration, and lightweight deployment.",
-    registerLink: "https://currents.nitt.edu/register",
-  },
-];
-
-const tronicalsIssues = [
-  {
-    volume: "Volume 10",
-    issue: "Issue 1",
-    image: "/images/tronicals/issue_1.png",
-    pdf: "/tronicals/2024/issue1.pdf",
-  },
-  {
-    volume: "Volume 10",
-    issue: "Issue 2",
-    image: "/images/tronicals/issue_2.png",
-    pdf: "/tronicals/2024/issue2.pdf",
-  },
-  {
-    volume: "Volume 11",
-    issue: "Issue 1",
-    image: "/images/tronicals/issue_1_2025.png",
-    pdf: "/tronicals/2025/issue1.pdf",
-  },
-];
-
-const circuitLines = [
-  { top: "8%", left: "5%", width: "120px", delay: "0s", duration: "16s" },
-  { top: "20%", left: "30%", width: "80px", delay: "3s", duration: "18s" },
-  { top: "65%", left: "15%", width: "150px", delay: "6s", duration: "17s" },
-  { top: "40%", left: "55%", width: "110px", delay: "1s", duration: "15s" },
-  { top: "75%", left: "70%", width: "90px", delay: "4s", duration: "19s" },
-  { top: "30%", left: "82%", width: "130px", delay: "7s", duration: "16s" },
-];
-
-const circuitNodes = [
-  { top: "12%", left: "18%", delay: "0s" },
-  { top: "35%", left: "8%", delay: "2s" },
-  { top: "58%", left: "28%", delay: "4s" },
-  { top: "25%", left: "48%", delay: "1s" },
-  { top: "70%", left: "52%", delay: "3s" },
-  { top: "18%", left: "72%", delay: "5s" },
-  { top: "60%", left: "82%", delay: "6s" },
-  { top: "80%", left: "38%", delay: "7s" },
-];
-
-const missionStatements = [
-  {
-    title: "Our Vision",
-    description:
-      "To foster innovation in electrical and electronics engineering through collaborative learning, research, and industry interaction.",
-  },
-  {
-    title: "Our Mission",
-    description:
-      "To create a platform for students to showcase their technical prowess, learn from experts, and build lasting connections in the field of electronics.",
-  },
-];
-
-const defaultLinkedIn = "https://linkedin.com/company/currents-nitt";
-
-const teamSections = [
-  {
-    title: "General Secretary",
-    members: [
-      {
-        name: "SANDEEP SRINIVASAN",
-        image: "/images/Currents_Team25/OB/Sandeep_Srinivasan.jpeg",
-        email: "sand456a59@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Vikas Sagi",
-        image: "/images/Currents_Team25/OB/Vikas.png",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Joint Secretary",
-    members: [
-      {
-        name: "Vidula A R",
-        image: "/images/Currents_Team25/OB/Vidula_AR.jpg",
-        email: "vidula.ravikumar@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Priyadarsan S T",
-        image: "/images/Currents_Team25/OB/priyadarsan_kanchanamala.JPG",
-        email: "priyanelec@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Guest Lectures",
-    members: [
-      {
-        name: "Rutuja Mukund Bidwai",
-        image: "/images/Currents_Team25/GL/Rutuja.jpeg",
-        email: "rutujabidwai13@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Hariprasad Sivakumar",
-        image: "/images/Currents_Team25/GL/Hari_Prasad.jpeg",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Publicity",
-    members: [
-      {
-        name: "S Aravindh Krishna",
-        image: "/images/Currents_Team25/Publicity/S_Aravindh_Krishna.jpg",
-        email: "aravindhsezhiyan@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Akash",
-        image: "/images/Currents_Team25/Publicity/Akash_M.jpeg",
-        email: "akash.14.9.3.8@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Social Responsibility",
-    members: [
-      {
-        name: "Visalakshi M",
-        image: "/images/Currents_Team25/SR/Visalakshi_M.jpg",
-        email: "visa2014uma@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Nivedita Dhar",
-        image: "/images/Currents_Team25/SR/Nivedita_Dhar.JPG",
-        email: "niveditadhar2003@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Ambience",
-    members: [
-      {
-        name: "Priya Darshni S",
-        image: "/images/Currents_Team25/Ambience/Priya_Darshni.jpeg",
-        email: "sbpriyadarshni18@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Akshaya Pandian",
-        image: "/images/Currents_Team25/Ambience/Akshaya_Pandian.jpg",
-        email: "akshayapandian2330@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Workshops",
-    members: [
-      {
-        name: "Srinithi N",
-        image: "/images/Currents_Team25/Workshops/Srinithi_N.jpg",
-        email: "srinithi.nitt@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Yash Chavan",
-        image: "/images/Currents_Team25/Workshops/Yash_Chavan.jpg",
-        email: "chavanyash31104@gmail.com",
-
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Abhinay Sai",
-        image: "/images/Currents_Team25/Workshops/Abhinay_sai.jpg",
-        email: "abhinaysai16@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Organising Committee",
-    members: [
-      {
-        name: "HARESH KUMAR G S",
-        image: "/images/Currents_Team25/OC/Haresh_Kumar_G_S.png",
-        email: "107122038@nitt.edu",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Mahalakshmi Karikalan",
-        image: "/images/Currents_Team25/OC/Mahalakshmi_K.jpeg",
-        email: "mahalk1403@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Aniruddhan V",
-        image: "/images/Currents_Team25/OC/Aniruddhan_V.png",
-        email: "aniruddhan.vijay@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Quality Assurance",
-    members: [
-      {
-        name: "Yeswanth Naidu",
-        image: "/images/Currents_Team25/QA/Y_Yeswanth_Naidu.jpg",
-        email: "yeswanth17842@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Content",
-    members: [
-      {
-        name: "Kartik Aashish",
-        image: "/images/Currents_Team25/Content/Kartik_Aashish.png",
-        email: "kartikaashish5555@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Yashvi Chauhan",
-        image: "/images/Currents_Team25/Content/Yashvi_Chauhan.jpg",
-        email: "yashvichauhan1729@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Public Relations & Hospitality",
-    members: [
-      {
-        name: "SRIKUMARAN SS",
-        image: "/images/Currents_Team25/PR/Srikumaran_SS.png",
-        email: "srikumaran5557@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Mohammed Sajid",
-        image: "/images/Currents_Team25/PR/mohammed_sajid.jpeg",
-        email: "Mohammedsajid839@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Design",
-    members: [
-      {
-        name: "Diksha Gulati",
-        image: "/images/Currents_Team25/Design/Diksha_Gulati_Design.jpg",
-        email: "dgulati0639@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Priyanka Kutiyare",
-        image: "/images/Currents_Team25/Design/priyanka_kutiyare.jpg",
-        email: "priyankakutiyare22@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Events",
-    members: [
-      {
-        name: "Jay Satvara",
-        image: "/images/Currents_Team25/Events/Jay_Satvara.jpg",
-        email: "jaysatvara@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Patel Dishant",
-        image: "/images/Currents_Team25/Events/Dishant_Patel.jpeg",
-        email: "dishantp063@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Webops",
-    members: [
-      {
-        name: "Piyush Singh",
-        image: "/images/Currents_Team25/Webops/Piyush_Singh.jpg",
-        email: "piyush0411singh@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Viswa R K",
-        image: "/images/Currents_Team25/Webops/Viswa_RK.jpg",
-        email: "rkviswakrishnan@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Harish",
-        image: "/images/Currents_Team25/Webops/Harish_GS.jpg",
-        email: "harishgs145@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Marketing",
-    members: [
-      {
-        name: "Mukilvarshan S",
-        image: "/images/Currents_Team25/Marketing/Mukilvarshan_S.jpg",
-        email: "mukilvarsh@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Prassanth Iyappan",
-        image: "/images/Currents_Team25/Marketing/Prassant.png",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Excomm",
-    members: [
-      {
-        name: "Jayashree C",
-        image: "/images/Currents_Team25/Excomms/Jayashree_Chandrapragash.JPG",
-        email: "jayashree267geo@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Aditya Janga",
-        image: "/images/Currents_Team25/Excomms/Aditya.jpg",
-        email: "adityajanga2004@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Harini S",
-        image: "/images/Currents_Team25/Excomms/Harini_Soundarapandian.jpg",
-        email: "12104harini2122@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Joint Executive Member",
-    members: [
-      {
-        name: "Pramod Teja Madduri",
-        image: "/images/Currents_Team25/OB/PRAMOD_TEJA_MADDURI.jpg",
-        email: "mpramodteja0509@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Madhumitha",
-        image: "/images/Currents_Team25/OB/Madhumitha.jpg",
-        email: "madhumithadhamodaran100@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Sumiran",
-        image: "/images/Currents_Team25/OB/sumiran.jpg",
-        email: "sumiranrathore07@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "R Premesh Muthukumar",
-        image: "/images/Currents_Team25/OB/Premesh.jpg",
-        email: "premeshtheultimate@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "General Executive Member",
-    members: [
-      {
-        name: "Rithik Anand",
-        image: "/images/Currents_Team25/OB/Rithik_Anand.png",
-        email: "rikistar005@gmail.com",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Vishnupriya",
-        image: "/images/Currents_Team25/OB/Vishnupriya.png",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "Post Graduate Secretary",
-    members: [
-      {
-        name: "Himanshu Makhwana",
-        image: "/images/Currents_Team25/OB/Himanshu.png",
-        linkedin: defaultLinkedIn,
-      },
-      {
-        name: "Mustafa Husain",
-        image: "/images/Currents_Team25/OB/Mustafa.png",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-  {
-    title: "PhD Secretary",
-    members: [
-      {
-        name: "Venkatesh M",
-        image: "/images/Currents_Team25/OB/Venkatesh.png",
-        linkedin: defaultLinkedIn,
-      },
-    ],
-  },
-];
-
-const teamMembers = teamSections.flatMap((section) =>
-  section.members.map((member) => ({
-    ...member,
-    section: section.title,
-  }))
-);
+import { CarouselControls } from "./components/CarouselControls";
+import { CircuitField } from "./components/CircuitField";
+import { LogoBadge } from "./components/LogoBadge";
+import { LinkedInIcon, MailIcon } from "./components/icons";
+import { circuitLines, circuitNodes, missionStatements, navItems, tronicalsIssues } from "./data/siteDesign";
+import { eventsCatalog, workshopCatalog } from "./data/programmes";
+import { teamMembers } from "./data/team";
 
 const sectionBaseClasses =
   "section-panel min-w-full snap-start px-6 pb-16 pt-28 sm:pt-24 md:px-16 md:py-16 lg:px-24 flex h-[100svh]";
@@ -550,170 +17,40 @@ const sectionBaseClasses =
 const CAROUSEL_DURATION = 7000;
 const CARD_TRANSITION_MS = 550;
 
-function CircuitField() {
-  return (
-    <div className="circuit-field" aria-hidden>
-      {circuitLines.map((line, index) => (
-        <span
-          key={`line-${index}`}
-          className="circuit-line"
-          style={{
-            top: line.top,
-            left: line.left,
-            width: line.width,
-            animationDelay: line.delay,
-            animationDuration: line.duration,
-          }}
-        />
-      ))}
-      {circuitNodes.map((node, index) => (
-        <span
-          key={`node-${index}`}
-          className="circuit-node"
-          style={{
-            top: node.top,
-            left: node.left,
-            animationDelay: node.delay,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
-function LogoBadge({ className = "" }) {
-  return (
-    <div
-      className={`logo-badge pointer-events-auto select-none ${className}`}
-      aria-label="Currents logo"
-    >
-      <Image
-        src="/currents_logo_transparent.webp"
-        alt="Currents logo"
-        width={44}
-        height={44}
-        className="logo-image"
-        sizes="44px"
-        priority
-        draggable={false}
-      />
-    </div>
-  );
-}
-
-function MailIcon(props) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden
-      {...props}
-    >
-      <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.5" />
-      <path d="m5 7 7 6 7-6" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function LinkedInIcon(props) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden
-      {...props}
-    >
-      <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="1.5" />
-      <path
-        d="M8 17V10M8 7.5h.01M12 17v-4.2A1.8 1.8 0 0 1 15.6 12v5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ArrowLeftIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden {...props}>
-      <path
-        d="M15 5 8 12l7 7"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ArrowRightIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden {...props}>
-      <path
-        d="m9 5 7 7-7 7"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function CarouselControls({ onPrev, onNext, className = "" }) {
-  return (
-    <div className={`carousel-controls ${className}`}>
-      <button type="button" onClick={onPrev} aria-label="Show previous program">
-        <ArrowLeftIcon className="h-5 w-5" />
-        <span className="sr-only">Previous</span>
-      </button>
-      <button type="button" onClick={onNext} aria-label="Show next program">
-        <ArrowRightIcon className="h-5 w-5" />
-        <span className="sr-only">Next</span>
-      </button>
-    </div>
-  );
-}
-
 export default function Home() {
   const mainRef = useRef(null);
   const navScrollRef = useRef(null);
   const highlightRef = useRef(null);
   const navItemRefs = useRef([]);
-  const programToggleContainerRef = useRef(null);
-  const programToggleHighlightRef = useRef(null);
-  const programToggleRefs = useRef([]);
+  const programmeToggleContainerRef = useRef(null);
+  const programmeToggleHighlightRef = useRef(null);
+  const programmeToggleRefs = useRef([]);
   const swipeStartX = useRef(null);
   const carouselFrameRef = useRef(null);
   const cycleStartRef = useRef(0);
   const exitTimeoutRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [activeProgramTab, setActiveProgramTab] = useState("events");
+  const [activeProgrammeTab, setActiveProgrammeTab] = useState("events");
   const [activeEventIndex, setActiveEventIndex] = useState(0);
   const [carouselProgress, setCarouselProgress] = useState(0);
   const [cardDirection, setCardDirection] = useState(0);
   const [exitingCard, setExitingCard] = useState(null);
 
-  const activeCatalog = activeProgramTab === "events" ? eventsCatalog : workshopCatalog;
+  const activeCatalog = activeProgrammeTab === "events" ? eventsCatalog : workshopCatalog;
   const catalogLength = activeCatalog.length;
   const activeCard = catalogLength ? activeCatalog[activeEventIndex % catalogLength] : null;
-  const accentLabelClass = activeProgramTab === "events" ? "text-cyan-300" : "text-amber-200";
+  const accentLabelClass = activeProgrammeTab === "events" ? "text-cyan-300" : "text-amber-200";
   const accentButtonClass =
-    activeProgramTab === "events"
+    activeProgrammeTab === "events"
       ? "bg-cyan-300 text-black hover:bg-cyan-200"
       : "bg-amber-200 text-black hover:bg-amber-100";
-  const descriptorLabel = activeProgramTab === "events" ? "Flagship Event" : "Workshop Experience";
+  const descriptorLabel = activeProgrammeTab === "events" ? "Flagship Event" : "Workshop Experience";
   const progressGradientClass =
-    activeProgramTab === "events"
+    activeProgrammeTab === "events"
       ? "from-cyan-300 via-cyan-400 to-cyan-500"
       : "from-amber-200 via-amber-300 to-amber-500";
   const focusRingClass =
-    activeProgramTab === "events" ? "focus-visible:ring-cyan-300" : "focus-visible:ring-amber-300";
+    activeProgrammeTab === "events" ? "focus-visible:ring-cyan-300" : "focus-visible:ring-amber-300";
   const displayProgress = catalogLength <= 1 ? 1 : Math.min(carouselProgress, 1);
   const cardAnimationClass =
     cardDirection === 0 ? "" : cardDirection > 0 ? "card-animate-next" : "card-animate-prev";
@@ -744,9 +81,9 @@ export default function Home() {
     [catalogLength]
   );
 
-  const handleProgramTabChange = (key) => {
+  const handleProgrammeTabChange = (key) => {
     const nextLength = key === "events" ? eventsCatalog.length : workshopCatalog.length;
-    setActiveProgramTab(key);
+    setActiveProgrammeTab(key);
     setActiveEventIndex(0);
     setCarouselProgress(nextLength <= 1 ? 1 : 0);
     setCardDirection(1);
@@ -760,7 +97,7 @@ export default function Home() {
       const meta = getDirectionMeta(prev, next);
       setCardDirection(meta.enter === "next" ? 1 : -1);
       setExitingCard({
-        key: `${activeProgramTab}-${activeCatalog[prev]?.title}-${prev}`,
+        key: `${activeProgrammeTab}-${activeCatalog[prev]?.title}-${prev}`,
         data: activeCatalog[prev],
         direction: meta.exit === "reverse-next" ? "reverse-next" : "reverse-prev",
       });
@@ -863,17 +200,17 @@ export default function Home() {
 
   useEffect(() => {
     const updateToggleHighlight = () => {
-      const highlight = programToggleHighlightRef.current;
-      const container = programToggleContainerRef.current;
-      const currentIndex = activeProgramTab === "events" ? 0 : 1;
-      const target = programToggleRefs.current[currentIndex];
+      const highlight = programmeToggleHighlightRef.current;
+      const container = programmeToggleContainerRef.current;
+      const currentIndex = activeProgrammeTab === "events" ? 0 : 1;
+      const target = programmeToggleRefs.current[currentIndex];
       if (!highlight || !container || !target) return;
       const offset = target.offsetLeft - container.scrollLeft;
       highlight.style.width = `${target.offsetWidth}px`;
       highlight.style.transform = `translateX(${offset}px)`;
       highlight.style.opacity = "1";
       highlight.style.background =
-        activeProgramTab === "events"
+        activeProgrammeTab === "events"
           ? "linear-gradient(90deg, rgba(34,211,238,0.95), rgba(6,182,212,0.85))"
           : "linear-gradient(90deg, rgba(251,191,36,0.95), rgba(245,158,11,0.85))";
     };
@@ -881,7 +218,7 @@ export default function Home() {
     updateToggleHighlight();
     window.addEventListener("resize", updateToggleHighlight);
     return () => window.removeEventListener("resize", updateToggleHighlight);
-  }, [activeProgramTab]);
+  }, [activeProgrammeTab]);
 
   useEffect(() => {
     if (catalogLength <= 1) {
@@ -901,7 +238,7 @@ export default function Home() {
           const meta = getDirectionMeta(prev, next);
           setCardDirection(meta.enter === "next" ? 1 : -1);
           setExitingCard({
-            key: `${activeProgramTab}-${activeCatalog[prev]?.title}-${prev}`,
+            key: `${activeProgrammeTab}-${activeCatalog[prev]?.title}-${prev}`,
             data: activeCatalog[prev],
             direction: meta.exit,
           });
@@ -929,7 +266,7 @@ export default function Home() {
         exitTimeoutRef.current = null;
       }
     };
-  }, [activeProgramTab, activeEventIndex, catalogLength, activeCatalog, getDirectionMeta]);
+  }, [activeProgrammeTab, activeEventIndex, catalogLength, activeCatalog, getDirectionMeta]);
 
   const handleNavClick = (event, index) => {
     event.preventDefault();
@@ -940,7 +277,7 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#040611] text-white">
-      <CircuitField />
+      <CircuitField lines={circuitLines} nodes={circuitNodes} />
       <main
         ref={mainRef}
         className="relative flex min-h-screen snap-x snap-mandatory overflow-x-auto scroll-smooth hide-scrollbar"
@@ -962,7 +299,7 @@ export default function Home() {
               </div>
               <p className="max-w-2xl text-base text-slate-300 md:text-lg">
                 Join the flagship electronics conclave designed for builders, tinkerers,
-                and bold thinkers. Navigate immersive labs, rapid-fire showcases, and
+                and bold thinkers. Navigate immersive labs, showcases, and
                 curated mentor sessions engineered to accelerate your next breakthrough.
               </p>
             </div>
@@ -996,8 +333,7 @@ export default function Home() {
                   The Annual Technical Symposium of the EEE Department.
                 </h2>
                 <p className="text-base text-slate-300 md:text-lg">
-                  We preserve the original About page narrative by pulling its real content
-                  into this scrollytelling canvas. Currents &#39;26 celebrates collaborative
+                  Currents &#39;26 celebrates collaborative
                   learning, research bridges with industry, and the people-first culture
                   that keeps every circuit of the fest humming.
                 </p>
@@ -1093,20 +429,19 @@ export default function Home() {
               </h2>
               <p className="text-sm text-slate-400 md:text-base md:max-w-2xl">
                 Explore the flagship competitions, design challenges, and deep-dive workshops
-                that anchor Currents &#39;26. Every listing mirrors the official Events page, so
-                you can plan your weekend without hopping to another tab.
+                that anchor Currents &#39;26.
               </p>
             </div>
 
             <div className="space-y-8">
               <div
-                ref={programToggleContainerRef}
+                ref={programmeToggleContainerRef}
                 className="relative mx-auto flex max-w-xl items-center gap-2 rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[0.85rem] font-semibold uppercase tracking-[0.15em] text-slate-200 shadow-[0_15px_50px_rgba(5,6,17,0.45)] backdrop-blur"
                 role="tablist"
                 aria-label="Events and workshops selector"
               >
                 <span
-                  ref={programToggleHighlightRef}
+                  ref={programmeToggleHighlightRef}
                   className="absolute inset-y-1 left-1 z-0 rounded-full opacity-0 transition-all duration-300 ease-out"
                   aria-hidden
                 />
@@ -1116,16 +451,16 @@ export default function Home() {
                 ].map((item, index) => (
                   <button
                     key={item.key}
-                    ref={(el) => (programToggleRefs.current[index] = el)}
+                    ref={(el) => (programmeToggleRefs.current[index] = el)}
                     type="button"
                     role="tab"
-                    aria-selected={activeProgramTab === item.key}
+                    aria-selected={activeProgrammeTab === item.key}
                     className={`relative z-10 flex-1 rounded-full px-4 py-2 text-[0.85rem] uppercase tracking-[0.05em] transition-colors ${
-                      activeProgramTab === item.key
+                      activeProgrammeTab === item.key
                         ? "text-[#040611]"
                         : "text-slate-400"
                     }`}
-                    onClick={() => handleProgramTabChange(item.key)}
+                    onClick={() => handleProgrammeTabChange(item.key)}
                   >
                     {item.label}
                   </button>
@@ -1177,14 +512,14 @@ export default function Home() {
                 )}
                 {activeCard ? (
                   <article
-                    key={`${activeProgramTab}-${activeCard.title}`}
+                    key={`${activeProgrammeTab}-${activeCard.title}`}
                     className={`relative z-20 rounded-3xl border border-white/10 bg-white/5 p-5 text-slate-200 shadow-[0_15px_60px_rgba(5,6,17,0.55)] backdrop-blur focus:outline-none focus-visible:ring-2 ${focusRingClass} ${cardAnimationClass}`}
                     onPointerDown={handlePointerDown}
                     onPointerUp={handlePointerUp}
                     onPointerLeave={handlePointerLeave}
                     onKeyDown={handleCardKeyDown}
                     role="region"
-                    aria-label={`${activeProgramTab === "events" ? "Event" : "Workshop"} highlight`}
+                    aria-label={`${activeProgrammeTab === "events" ? "Event" : "Workshop"} highlight`}
                     tabIndex={0}
                   >
                     <span className="sr-only" aria-live="polite">
@@ -1232,7 +567,7 @@ export default function Home() {
                   </article>
                 ) : (
                   <div className="rounded-3xl border border-dashed border-white/20 bg-white/0 p-6 text-center text-slate-400">
-                    More program details will be published shortly.
+                    More programme details will be published shortly.
                   </div>
                 )}
 
